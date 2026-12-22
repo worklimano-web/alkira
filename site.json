@@ -1,0 +1,387 @@
+{
+ "code": "ALK",
+ "project": {
+  "ru": {
+   "title": "Новый офис ALKIRA",
+   "short": "ALKIRA",
+   "floor": "3-й этаж",
+   "hero_kick": "3D-модель · 3-й этаж",
+   "hero_h": "Новый офис <i>ALKIRA</i>",
+   "hero_p": "3-й этаж здания ALKIRA: открытый офис с ресепшн, офис, кухня, санузлы, серверная и открытая терраса; будущие кабинеты за стеклянными перегородками и помещение у вентшахты. Пол — ковровая плитка 50 × 50.",
+   "facts": [
+    {
+     "v": "area",
+     "label": "м² в помещениях"
+    },
+    {
+     "v": "39,92",
+     "label": "м² терраса"
+    }
+   ]
+  },
+  "en": {
+   "title": "ALKIRA new office",
+   "short": "ALKIRA",
+   "floor": "3rd floor",
+   "hero_kick": "3D model · 3rd floor",
+   "hero_h": "ALKIRA <i>new office</i>",
+   "hero_p": "3rd floor of the ALKIRA building: open-plan office with reception, an office, kitchen, WCs, server room and an open terrace; future offices behind glass partitions and a room by the ventilation shaft. Floor — 50 × 50 carpet tiles.",
+   "facts": [
+    {
+     "v": "area",
+     "label": "m² indoors"
+    },
+    {
+     "v": "39.92",
+     "label": "m² terrace"
+    }
+   ]
+  }
+ },
+ "start": {
+  "rooms": [
+   301
+  ],
+  "view": "office",
+  "walk": {
+   "pos": [
+    19.8,
+    23.0
+   ],
+   "look": [
+    20.8,
+    12.5
+   ],
+   "look_z": 1.3,
+   "note": "вход в 3D — у лифтового холла, взгляд на открытый офис и косой витраж (координаты как у камер viz.json)"
+  }
+ },
+ "variants": [],
+ "sheets": [
+  {
+   "n": 1,
+   "code": "ALK-A-001",
+   "name": "План 1-го этажа",
+   "title": "План 1-го этажа",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/01.webp",
+   "thumb": "sheets/01_t.webp",
+   "pdf": "sheets/01.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 2,
+   "code": "ALK-A-002",
+   "name": "План 2-го этажа",
+   "title": "План 2-го этажа",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/02.webp",
+   "thumb": "sheets/02_t.webp",
+   "pdf": "sheets/02.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 3,
+   "code": "ALK-A-003",
+   "name": "План 3-го этажа",
+   "title": "План 3-го этажа",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/03.webp",
+   "thumb": "sheets/03_t.webp",
+   "pdf": "sheets/03.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 4,
+   "code": "ALK-A-004",
+   "name": "План 1-го этажа — будущие кабинеты",
+   "title": "План 1-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/04.webp",
+   "thumb": "sheets/04_t.webp",
+   "pdf": "sheets/04.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 5,
+   "code": "ALK-A-005",
+   "name": "План 2-го этажа — будущие кабинеты",
+   "title": "План 2-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/05.webp",
+   "thumb": "sheets/05_t.webp",
+   "pdf": "sheets/05.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 6,
+   "code": "ALK-A-006",
+   "name": "План 3-го этажа — будущие кабинеты",
+   "title": "План 3-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/06.webp",
+   "thumb": "sheets/06_t.webp",
+   "pdf": "sheets/06.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 7,
+   "code": "ALK-F-001",
+   "name": "Ковровая плитка 1-го этажа",
+   "title": "Ковровая плитка 1-го этажа",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/07.webp",
+   "thumb": "sheets/07_t.webp",
+   "pdf": "sheets/07.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 8,
+   "code": "ALK-F-002",
+   "name": "Ковровая плитка 2-го этажа",
+   "title": "Ковровая плитка 2-го этажа",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/08.webp",
+   "thumb": "sheets/08_t.webp",
+   "pdf": "sheets/08.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 9,
+   "code": "ALK-F-003",
+   "name": "Ковровая плитка 3-го этажа",
+   "title": "Ковровая плитка 3-го этажа",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/09.webp",
+   "thumb": "sheets/09_t.webp",
+   "pdf": "sheets/09.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 10,
+   "code": "ALK-F-004",
+   "name": "Ковровая плитка 1-го этажа — будущие кабинеты",
+   "title": "Ковровая плитка 1-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/10.webp",
+   "thumb": "sheets/10_t.webp",
+   "pdf": "sheets/10.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 11,
+   "code": "ALK-F-005",
+   "name": "Ковровая плитка 2-го этажа — будущие кабинеты",
+   "title": "Ковровая плитка 2-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/11.webp",
+   "thumb": "sheets/11_t.webp",
+   "pdf": "sheets/11.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 12,
+   "code": "ALK-F-006",
+   "name": "Ковровая плитка 3-го этажа — будущие кабинеты",
+   "title": "Ковровая плитка 3-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "22.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/12.webp",
+   "thumb": "sheets/12_t.webp",
+   "pdf": "sheets/12.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 13,
+   "code": "ALK-P-01",
+   "name": "План 3-го этажа с размерами",
+   "title": "План 3-го этажа с размерами",
+   "scale": "1:100",
+   "date": "22.12.2026",
+   "kind": "P",
+   "kind_en": "Plan",
+   "file": "sheets/13.webp",
+   "thumb": "sheets/13_t.webp",
+   "pdf": "sheets/13.pdf",
+   "w": 3400,
+   "h": 2404
+  },
+  {
+   "n": 14,
+   "code": "ALK-S-01",
+   "name": "Разрезы 1-1 и 2-2",
+   "title": "Разрезы 1-1 и 2-2",
+   "scale": "1:50, 1:75",
+   "date": "22.12.2026",
+   "kind": "S",
+   "kind_en": "Section",
+   "file": "sheets/14.webp",
+   "thumb": "sheets/14_t.webp",
+   "pdf": "sheets/14.pdf",
+   "w": 3400,
+   "h": 2404
+  },
+  {
+   "n": 15,
+   "code": "ALK-E-01",
+   "name": "Перегородка ГКЛ 100 у вентшахты — план и развёртки",
+   "title": "Перегородка ГКЛ 100 у вентшахты — план и развёртки",
+   "scale": "1:50",
+   "date": "22.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "file": "sheets/15.webp",
+   "thumb": "sheets/15_t.webp",
+   "pdf": "sheets/15.pdf",
+   "w": 3400,
+   "h": 2404
+  }
+ ],
+ "views": [
+  {
+   "key": "office",
+   "ru": "Открытый офис",
+   "en": "Open-plan office",
+   "d_ru": "Ресепшн и рабочая зона: косой витраж, круглые колонны, стеклянные перегородки будущих кабинетов",
+   "d_en": "Reception and work area: slanted glazing, round columns, glass partitions of future offices",
+   "room": 301,
+   "file": "views/office.webp",
+   "thumb": "views/office_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "cab312",
+   "ru": "Кабинет 312",
+   "en": "Office 312",
+   "d_ru": "Будущий кабинет у косого витража",
+   "d_en": "Future office by the slanted glazing",
+   "room": 312,
+   "file": "views/cab312.webp",
+   "thumb": "views/cab312_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "office302",
+   "ru": "Офис 302",
+   "en": "Office 302",
+   "d_ru": "Южный витраж от пола до потолка",
+   "d_en": "Floor-to-ceiling south glazing",
+   "room": 302,
+   "file": "views/office302.webp",
+   "thumb": "views/office302_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "terrace",
+   "ru": "Терраса",
+   "en": "Terrace",
+   "d_ru": "Открытая терраса со стеклянным ограждением",
+   "d_en": "Open terrace with glass balustrade",
+   "room": 308,
+   "file": "views/terrace.webp",
+   "thumb": "views/terrace_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "office_n",
+   "ru": "Офис — северная сторона",
+   "en": "Office — north side",
+   "d_ru": "Окна северного фасада и ядро здания",
+   "d_en": "North facade windows and the building core",
+   "room": 301,
+   "file": "views/office_n.webp",
+   "thumb": "views/office_n_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "oleg",
+   "ru": "Помещение у вентшахты",
+   "en": "Room by the shaft",
+   "d_ru": "Перегородка ГКЛ, дверь 900",
+   "d_en": "Drywall partition, 900 door",
+   "file": "views/oleg.webp",
+   "thumb": "views/oleg_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "cab311",
+   "ru": "Кабинет 311",
+   "en": "Office 311",
+   "d_ru": "Будущий кабинет в северо-западном углу",
+   "d_en": "Future office in the north-west corner",
+   "room": 311,
+   "file": "views/cab311.webp",
+   "thumb": "views/cab311_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "axo",
+   "ru": "Макет этажа",
+   "en": "Floor model",
+   "d_ru": "3-й этаж сверху, без потолка",
+   "d_en": "3rd floor from above, ceiling removed",
+   "file": "views/axo.webp",
+   "thumb": "views/axo_t.webp",
+   "w": 2400,
+   "h": 1600
+  }
+ ],
+ "pdf": {
+  "file": "ALK_komplekt_2026-12-22.pdf",
+  "mb": 1.6
+ }
+}
