@@ -4,8 +4,8 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWalk } from './walk.js?v=202612230930';
-const VER = '202612230930';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWalk } from './walk.js?v=202612230931';
+const VER = '202612230931';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const T = {
   ru: {
@@ -309,7 +309,7 @@ let sheetEls = null;
 const sheetShort = (s, L) => L === 'en' ? `${s.kind_en} ${s.code.replace((site.code || '') + '-', '')}` : (s.kind === 'P' ? s.name.split(',')[0] : s.name.replace(': ', ' ').replace(/([A-Z])-(\d)/g, '$1\u2011$2'));   // план — коротко, до запятой; «E-05» не рвётся
 function buildSheets() {
   if (sheetEls || !site) return;
-  const n = site.sheets.length, d = site.sheets[0]?.date || '';
+  const ymd = s => s.split('.').reverse().join('-'), n = site.sheets.length, d = site.sheets.map(s => s.date || '').sort((a, b) => ymd(a).localeCompare(ymd(b))).pop() || '';   // редакция — по самому свежему листу
   dual($('sheets-sub'), T.ru.sheets_sub(n, d), T.en.sheets_sub(n, d));
   dual($('d-kick'), `${T.ru.d_kick} · ${site.code || ''}`, `${T.en.d_kick} · ${site.code || ''}`);
   const pdf = $('pdf');
