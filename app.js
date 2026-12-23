@@ -4,8 +4,8 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWalk } from './walk.js?v=202612231258';
-const VER = '202612231258';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWalk } from './walk.js?v=202612231304';
+const VER = '202612231304';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -115,18 +115,11 @@ function applyLang() {
   if (lb.open) LI.alt = altLB();
   if (walk) { walk.setLabels(lang); showRoom(walk.room); }
   store.set('mdr-lang', lang);
-  requestAnimationFrame(movePill);
 }
 for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => { if (lang !== b.dataset.lang) { lang = b.dataset.lang; applyLang(); } });
 
 // ------------------------------------------------------------ вкладки
 const TABS = ['renders', 'walk', 'drawings'];
-function movePill() {
-  const b = document.querySelector('.tabs button[aria-selected=true]'), p = document.querySelector('.pill');
-  if (!b || !p) return;
-  p.style.width = b.offsetWidth + 'px';
-  p.style.transform = `translateX(${b.offsetLeft}px)`;
-}
 function setTab(name, fromHash) {
   if (name === 'building') { dmode = 'src'; name = 'drawings'; if (site) buildSheets(); }
   if (!TABS.includes(name)) name = 'renders';
@@ -141,7 +134,6 @@ function setTab(name, fromHash) {
     if (on && changed) { s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); }
     $('t-' + n).setAttribute('aria-selected', on);
   }
-  movePill();
   if (!fromHash && location.hash !== '#' + name) history.replaceState(null, '', '#' + (name === 'drawings' && dmode === 'src' ? 'building' : name));
   if (name === 'walk') start3d();
   if (name !== 'walk') requestAnimationFrame(layoutGallery);
@@ -151,8 +143,7 @@ for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('c
   setTab(b.dataset.tab);
 });
 addEventListener('hashchange', () => setTab(location.hash.slice(1), true));
-addEventListener('resize', movePill);
-document.fonts && document.fonts.ready.then(() => { WW.clear(); movePill(); layoutGallery(); });
+document.fonts && document.fonts.ready.then(() => { WW.clear(); layoutGallery(); });
 
 // ------------------------------------------------------------ визуализации: галерея крупных карточек
 function area(num) { const r = web && web.rooms.find(r => r.num === num); return r ? r.area : ''; }
@@ -696,7 +687,6 @@ setTab(location.hash.slice(1) || 'renders', true);
   if (!site.sheets.length) {                              // нет листов — нет вкладки «Чертежи»
     $('t-drawings').hidden = true;
     if (tab === 'drawings') setTab('renders');
-    movePill();
   }
   variants();
   applyLang();

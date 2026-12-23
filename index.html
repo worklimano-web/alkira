@@ -51,8 +51,7 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .tabs,.seg,.lang,.dsw{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel)}
 .tabs button,.seg button,.lang button,.var a,.dsw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer}
 .tabs .dual,.seg .dual,.dsw .dual,.vgrid .dual{justify-items:center}
-.tabs button[aria-selected=true]{color:var(--bg)}
-.seg button.on,.lang button.on,.var a.on,.dsw button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.tabs button[aria-selected=true],.seg button.on,.lang button.on,.var a.on,.dsw button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
 .btn,.hb,.hbtn,.ib,.dback{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn.solid{background:var(--gold);color:var(--bg)}
 .btn svg,.hb svg,.hbtn svg,.ib svg,.dback svg{width:20px;height:20px;flex:none}
@@ -66,7 +65,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .proj>span{color:var(--gold)}
 .tabs{position:relative}
 .tabs button svg{display:none}
-.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--gold);transition:transform .3s var(--ease),width .3s var(--ease)}
 .right{display:flex;justify-content:flex-end;align-items:center;gap:8px}
 .hb.ico{width:44px;padding:0}
 .hb .off{display:none}
@@ -224,8 +222,7 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   .tabs{position:fixed;left:0;right:0;bottom:0;height:var(--bar);border-radius:0;border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--bg)}
   .tabs button{flex:1;flex-direction:column;gap:4px;padding:0 4px}
   .tabs button svg{display:block;width:22px;height:22px}
-  .tabs button[aria-selected=true]{color:var(--gold)}
-  .pill{display:none}
+  .tabs button[aria-selected=true]{background:none;color:var(--gold)}
   .gfit{gap:10px;padding:10px 10px 12px}
   .facts,.card .ar{display:none}
   .card .ov{padding:28px 8px 7px;line-height:1.15}
@@ -296,7 +293,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
     <span class="proj"><b data-t="title">Новый офис ALKIRA</b><span data-t="floor">3-й этаж</span></span>
   </a>
   <nav class="tabs" role="tablist" aria-label="Разделы">
-    <span class="pill" aria-hidden="true"></span>
     <button role="tab" id="t-renders" data-tab="renders" aria-selected="true" aria-controls="tab-renders">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1.5"/></svg>
       <span data-t="tab_renders">Визуализации</span></button>
@@ -410,6 +406,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   <button id="apphint-ok" type="button" class="btn solid" data-t="ok">Понятно</button>
 </div>
 
-<script type="module" src="app.js?v=202612231258"></script>
+<script type="module" src="app.js?v=202612231304"></script>
 </body>
 </html>
