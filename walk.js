@@ -533,7 +533,7 @@ export function createWalk(host, web, model, ui) {
     for (const l of labels) {
       l.el.textContent = '';
       const b = document.createElement('b'); b.textContent = lang === 'en' ? l.r.en : l.r.name;
-      const s = document.createElement('span'); s.textContent = `${l.r.area} m²`;
+      const s = document.createElement('span'); s.className = 'u'; s.textContent = `${l.r.area} m²`;
       l.el.append(b, s);
     }
   }
@@ -565,8 +565,9 @@ export function createWalk(host, web, model, ui) {
     const own = [...rooms.values()].filter(r => r.num !== 9 && r.num !== 10);
     const xs = own.flatMap(r => r.poly.map(p => p[0])), zs = own.flatMap(r => r.poly.map(p => p[1]));
     const x0 = Math.min(...xs) - 0.5, x1 = Math.max(...xs) + 0.5, z0 = Math.min(...zs) - 0.5, z1 = Math.max(...zs) + 0.5;
+    const dock = parseFloat(getComputedStyle(host).getPropertyValue('--dockh')) || 52;
     const vw = host.clientWidth, small = vw < 600;           // длинный этаж не должен закрывать экран: ограничены и ширина, и высота
-    const s = Math.min(Math.min(small ? 170 : 220, vw * (small ? .42 : .34)) / (x1 - x0), host.clientHeight * (small ? .32 : .5) / (z1 - z0));
+    const s = Math.min(Math.min(small ? 170 : 220, vw * (small ? .42 : .34)) / (x1 - x0), Math.min(host.clientHeight * (small ? .32 : .5), host.clientHeight - dock - 112) / (z1 - z0));   // между верхними кнопками и точками обзора
     const W = (x1 - x0) * s, Hh = (z1 - z0) * s, dpr = Math.min(window.devicePixelRatio || 1, 2);
     mini.style.width = W + 'px'; mini.style.height = Hh + 'px';
     mini.width = W * dpr; mini.height = Hh * dpr;
@@ -718,7 +719,7 @@ export function createWalk(host, web, model, ui) {
   frame();
 
   return {
-    setMode, goView, goStart, setLabels,
+    setMode, goView, goStart, setLabels, resize,
     lookAt(pos, look) { if (st.mode !== 'walk') { st.mode = 'walk'; applyMode(); } lookFrom(pos, look); placeCam(); updateRoom(true); },
     setAuto(on) {
       st.auto = on;

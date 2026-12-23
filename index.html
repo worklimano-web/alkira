@@ -27,17 +27,20 @@
 <style>
 /* Правило Олега 23.12: «простой дизайн — шрифт 2 размеров, 1 начертание, максимум 3 цвета в шрифтах», без курсива.
    Один шрифт и одна насыщенность (500); размеры — только --f1 (заголовок) и --f2 (всё остальное); цвета текста — только
-   --ink (светлый), --gold (выделение) и --bg (тёмный — на золотом и на светлой 3D-модели). Других не заводить. */
+   --ink (светлый), --gold (выделение) и --bg (тёмный — на золотом и на светлой 3D-модели). Других не заводить.
+   Надписи — ЗАГЛАВНЫМИ (Олег 23.12: «все надписи писать капслоком»; .u — единицы, «м²»). Всё, что нажимается, — в рамке:
+   главные кнопки — в золотой, остальные — в светлой; оранжевый (--accent) — только рамка и значок «Как ходить». */
 :root{
-  --bg:#0A1224;--panel:#16223F;--line:rgba(244,239,228,.18);--ink:#F4EFE4;--gold:#D4B56E;
-  --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f1:28px;--f2:15px;
+  --bg:#0A1224;--panel:#16223F;--line:rgba(244,239,228,.18);--frame:rgba(244,239,228,.5);--ink:#F4EFE4;--gold:#D4B56E;--accent:#FF9A3D;
+  --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f1:26px;--f2:14px;
   --sat:env(safe-area-inset-top,0px);--hdr:calc(72px + var(--sat));--bar:0px;--ease:cubic-bezier(.2,.7,.1,1)
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 var(--f2)/1.3 var(--font);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-a,button,input,b,strong,i,em,small{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 var(--f2)/1.3 var(--font);text-transform:uppercase;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button,input,b,strong,i,em,small{font:inherit;color:inherit;text-transform:inherit}
+.u{text-transform:none}
 h1,h2,h3{margin:0;font:inherit;font-size:var(--f1);line-height:1.15}
 ::selection{background:var(--gold);color:var(--bg)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
@@ -48,12 +51,14 @@ h1,h2,h3{margin:0;font:inherit;font-size:var(--f1);line-height:1.15}
 html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidden}
 
 /* ---------------------------------------------------------------- переключатели и кнопки — один вид на всём сайте */
-.tabs,.seg,.lang,.dsw{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel)}
+.seg,.lang,.dsw{display:flex;gap:4px;padding:3px;border:1px solid var(--frame);border-radius:999px;background:var(--panel)}
 .tabs button,.seg button,.lang button,.var a,.dsw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer}
-.tabs .dual,.seg .dual,.dsw .dual,.vgrid .dual{justify-items:center}
+.tabs{display:flex;gap:10px}                                /* главные кнопки: каждая в своей золотой рамке */
+.tabs button{min-height:48px;padding:0 24px;border:2px solid var(--gold);background:var(--panel)}
+.tabs .dual,.seg .dual,.dsw .dual,.vgrid .dual{justify-items:center;align-items:center}
 .tabs button[aria-selected=true],.seg button.on,.lang button.on,.var a.on,.dsw button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
-.btn,.hb,.hbtn,.ib,.dback{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer}
-.btn.solid{background:var(--gold);color:var(--bg)}
+.btn,.hb,.hbtn,.ib,.dback{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--frame);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.solid{border-color:var(--gold);background:var(--gold);color:var(--bg)}
 .btn svg,.hb svg,.hbtn svg,.ib svg,.dback svg{width:20px;height:20px;flex:none}
 @media (hover:hover){.btn:hover,.hb:hover,.hbtn:hover,.ib:hover,.dback:hover,.vgrid button:hover,.lb-dl:hover,.lb-btn:hover,.lb-nav:hover{filter:brightness(1.14)}}
 
@@ -63,7 +68,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .mark b{color:var(--gold)}
 .proj{display:flex;flex-direction:column;padding-left:16px;border-left:1px solid var(--line)}
 .proj>span{color:var(--gold)}
-.tabs{position:relative}
 .tabs button svg{display:none}
 .right{display:flex;justify-content:flex-end;align-items:center;gap:8px}
 .hb.ico{width:44px;padding:0}
@@ -97,11 +101,11 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 
 /* чертежи: строка сверху не меняется — переключатель слева, «Скачать» справа, между ними — сколько листов или папка (Олег 23.12) */
 .dtop{display:grid;grid-template-columns:auto 1fr auto;gap:0 24px;min-height:48px}
-.dinfo{display:flex;align-items:center;gap:14px;height:48px;white-space:nowrap}
+.dinfo{display:flex;align-items:center;gap:14px;height:48px;line-height:1.15}
 .dinfo .dual{max-width:100%}
 .dinfo .dual>span{overflow:hidden;text-overflow:ellipsis}
-.dback{padding:0 18px 0 12px;gap:6px}
-#pdf{min-width:230px}
+.dback{flex:none;padding:0 18px 0 12px;gap:6px}
+#pdf{min-width:236px}
 #pdf .ps{display:none}
 .sheetc{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--panel);text-decoration:none}
 .sheetc .ph{flex:none;border-radius:0;background:#fff}
@@ -132,7 +136,7 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .lcap{flex:0 1 auto;margin-right:auto;display:flex;flex-direction:column;gap:2px;max-width:min(760px,100%);border-radius:12px;padding:12px 16px}
 .lcap small{color:var(--gold)}
 .lb[data-set=views] .lcap{visibility:hidden}
-.lb-btn{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;border:0;cursor:pointer;color:var(--ink);background:var(--panel)}
+.lb-btn{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;border:1px solid var(--frame);cursor:pointer;color:var(--ink);background:var(--panel)}
 .lb-btn svg{width:20px;height:20px}
 .touch .lb-btn.zb{display:none}
 .lb-dl{position:absolute;z-index:3;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:48px;padding:0 24px 0 18px;border-radius:999px;text-decoration:none;white-space:nowrap;background:var(--gold);color:var(--bg)}
@@ -175,6 +179,8 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .chip.lamp svg{width:20px;height:20px;flex:none;color:var(--ink)}
 .chip.lamp.on svg{color:var(--gold)}
 .hbtn,.ib{min-height:48px}
+.hbtn.glass{border:2px solid var(--accent)}
+.hbtn svg{color:var(--accent)}
 .hbtn.glass,.ib.glass,.seg.glass{background:rgba(10,18,36,.88)}
 .ib{width:48px;padding:0}
 .mini{position:absolute;right:16px;bottom:calc(var(--dockh,52px) + 30px);z-index:4;border-radius:12px;cursor:pointer;background:rgba(244,239,228,.85)}
@@ -189,8 +195,8 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .vpanel{flex:1;display:flex;align-items:center;gap:12px;border-radius:24px;padding:7px 7px 7px 16px}
 .vhead{flex:none;display:flex;gap:10px;border:0;background:none;padding:0;color:var(--gold);text-align:left;pointer-events:none}
 .vhead small,.vhead svg{display:none}
-.vgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
-.vgrid button{height:46px;border:0;border-radius:23px;background:var(--panel);padding:2px 12px;display:grid;place-items:center;text-align:center;line-height:1.15;color:var(--ink);cursor:pointer}
+.vgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:6px}
+.vgrid button{min-height:54px;border:1px solid var(--frame);border-radius:16px;background:var(--panel);padding:2px 5px;display:grid;place-items:center;text-align:center;line-height:1.15;color:var(--ink);cursor:pointer}
 .toggle{flex:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:60px;padding:0 16px;border-radius:24px}
 .toggle>svg{width:20px;height:20px;flex:none;color:var(--gold)}
 .toggle small{display:none}
@@ -203,10 +209,11 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 
 /* ---------------------------------------------------------------- планшет и узкий ПК */
 @media (max-width:1180px){
-  :root{--f1:24px;--f2:14px}
+  :root{--f1:22px;--f2:13px}
+  .tabs button{padding:0 16px}
   .proj{display:none}
   .dtop{column-gap:16px}
-  #pdf{min-width:206px}
+  #pdf{min-width:216px}
   .hb .lbl2{display:none}
   .hb{width:44px;padding:0}
   .var .vfull{display:none}.var .vshort{display:inline}
@@ -214,26 +221,24 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 
 /* ---------------------------------------------------------------- телефон: вкладки внизу */
 @media (max-width:900px){
-  :root{--f1:20px;--f2:13px;--hdr:calc(60px + var(--sat));--bar:calc(64px + env(safe-area-inset-bottom))}
+  :root{--f1:18px;--f2:12px;--hdr:calc(60px + var(--sat));--bar:calc(70px + env(safe-area-inset-bottom))}
   .hdr{grid-template-columns:1fr auto;padding-left:16px;padding-right:10px}
   .right{gap:6px}
   .lang button{min-height:36px;padding:0 11px}
   .var a{min-height:36px;padding:0 10px}
-  .tabs{position:fixed;left:0;right:0;bottom:0;height:var(--bar);border-radius:0;border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--bg)}
-  .tabs button{flex:1;flex-direction:column;gap:4px;padding:0 4px}
-  .tabs button svg{display:block;width:22px;height:22px}
-  .tabs button[aria-selected=true]{background:none;color:var(--gold)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;height:var(--bar);gap:8px;border-top:1px solid var(--line);padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:var(--bg)}
+  .tabs button{flex:1;flex-direction:column;gap:3px;min-height:0;padding:0 2px;border-radius:14px}
+  .tabs button svg{display:block;width:20px;height:20px}
   .gfit{gap:10px;padding:10px 10px 12px}
   .facts,.card .ar{display:none}
   .card .ov{padding:28px 8px 7px;line-height:1.15}
-  .dtop{grid-template-columns:1fr auto;gap:0 8px}
-  .dtop h1,.dsw{grid-column:1;grid-row:1;align-self:center}
-  #pdf{grid-column:2;grid-row:1}
+  .dtop{grid-template-columns:1fr auto;gap:8px}              /* переключатель — во всю ширину, ниже — сколько чертежей и «PDF» */
+  .dtop h1,.dsw{grid-column:1/-1;grid-row:1}
   .dsw{min-height:48px}
   .dsw button{flex:1;padding:0 6px}
-  .dinfo{grid-column:1/-1;grid-row:2;gap:10px;height:44px;padding-left:4px}
-  .dback{min-height:36px;padding:0 14px 0 8px}
-  #pdf{min-width:0;min-height:48px;padding:0 14px;gap:6px}
+  .dinfo{grid-column:1;grid-row:2;gap:10px;height:44px;padding-left:2px}
+  .dback{min-height:44px;padding:0 14px 0 8px}
+  #pdf{grid-column:2;grid-row:2;min-width:0;padding:0 16px;gap:6px}
   #pdf .pl{display:none}#pdf .ps{display:inline}
   .sheetc,.card .ph{border-radius:10px}
   .sheetc .ph{border-radius:0}
@@ -251,36 +256,39 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   .vgrid::-webkit-scrollbar{height:4px}
   .vgrid::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
   .vgrid::-webkit-scrollbar-track{background:var(--panel);border-radius:2px}
-  .vgrid button{height:50px;border-radius:14px;padding:2px 6px;scroll-snap-align:start;overflow-wrap:anywhere}
+  .vgrid button{min-height:0;height:50px;border-radius:14px;padding:2px 6px;scroll-snap-align:start;overflow-wrap:anywhere}
   .toggle>span{display:none}
   .toggle{padding:0 12px;min-height:56px;border-radius:18px}
-  .hbtn span{display:none}
-  .hbtn{width:48px;padding:0}
-  .seg button{padding:0 14px}
+  .hbtn{padding:0 10px 0 8px;gap:6px}                        /* «КАК / ХОДИТЬ» в две строки: помещается на любом телефоне */
+  .hbtn .dual{width:4.9em;white-space:normal;line-height:1.05;text-align:left}
+  .seg button{padding:0 12px}
   .chip{min-height:44px}
   .tl{top:70px;left:12px}.tr{top:12px;right:12px}
   .toast{top:126px}
 }
 /* невысокий или узкий телефон: тот же вид, размеры на шаг меньше */
-@media (max-width:900px) and (max-height:700px),(max-width:374px){:root{--f1:18px;--f2:12px}.dinfo{height:38px}}
+@media (max-width:900px) and (max-height:700px),(max-width:374px){:root{--f1:16px;--f2:11px}}
 /* телефон лёжа: вкладки в шапке, низ — под картинку */
 @media (max-width:950px) and (max-height:520px) and (orientation:landscape){
-  :root{--f1:18px;--f2:12px;--hdr:calc(52px + var(--sat));--bar:0px}
+  :root{--f1:16px;--f2:11px;--hdr:calc(52px + var(--sat));--bar:0px}
   .hdr{grid-template-columns:auto 1fr auto;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
-  .tabs{position:static;height:auto;justify-self:center;border:0;border-radius:999px;padding:3px;background:var(--panel)}
-  .tabs button{flex:none;flex-direction:row;gap:8px;min-height:36px;padding:0 13px}
+  .tabs{position:static;height:auto;justify-self:center;border:0;padding:0;background:none}
+  .tabs button{flex:none;flex-direction:row;gap:8px;min-height:38px;padding:0 13px;border-radius:999px}
   .tabs button svg{width:16px;height:16px}
-  .tabs button[aria-selected=true]{color:var(--bg);background:var(--gold)}
+  .tl{top:12px}
   .dtop{grid-template-columns:auto 1fr auto;min-height:40px}
+  .dtop h1,.dsw{grid-column:1}
   .dtop .dsw,.dtop #pdf{min-height:40px}
   .dsw button{min-height:32px;padding:0 14px}
   .dinfo{grid-column:2;grid-row:1;height:40px}
-  #pdf{grid-column:3}
+  .dback{min-height:40px}
+  #pdf{grid-column:3;grid-row:1}
   .lb-info{padding:40px 80px 12px 18px}
   .lb-info p{display:none}
   .lb-info .acts{margin-top:8px}
   .lb-top{padding:10px 14px}
 }
+@media (max-width:740px) and (max-height:520px) and (orientation:landscape){.tabs button svg{display:none}.tabs button{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -406,6 +414,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   <button id="apphint-ok" type="button" class="btn solid" data-t="ok">Понятно</button>
 </div>
 
-<script type="module" src="app.js?v=202612231306"></script>
+<script type="module" src="app.js?v=202612231328"></script>
 </body>
 </html>

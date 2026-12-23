@@ -4,8 +4,8 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWalk } from './walk.js?v=202612231306';
-const VER = '202612231306';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWalk } from './walk.js?v=202612231328';
+const VER = '202612231328';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -26,8 +26,8 @@ const T = {
     noWebgl: 'Браузер не показывает 3D (нет WebGL). Визуализации и чертежи — в соседних вкладках.', fail: 'Модель не загрузилась. Обновите страницу.',
     d_h: 'Рабочие чертежи',
     sheets_sub: (n, d) => `${n} ${pl(n, 'лист', 'листа', 'листов')} A3, редакция ${d}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
-    dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', s_back: 'Назад', s_page: (i, n) => `стр. ${i} из ${n}`,
-    s_n: n => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')}`, s_all: (n, f) => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')} в ${f} ${f % 10 === 1 && f % 100 !== 11 ? 'папке' : 'папках'}`,
+    dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', s_back: 'Назад', s_page: (i, n) => `стр.\u00a0${i}\u00a0из\u00a0${n}`,
+    s_n: n => `${n}\u00a0${pl(n, 'чертёж', 'чертежа', 'чертежей')}`, s_all: (n, f) => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')} в ${f} ${f % 10 === 1 && f % 100 !== 11 ? 'папке' : 'папках'}`,
     sheetOf: (i, n) => `Лист ${i} / ${n}`, pdf: 'Скачать PDF', foot: d => `редакция ${d}`, gfoot: n => `${n} визуализаций`,
     install: 'Установить', fs: 'Во весь экран', fsx: 'Выйти из полноэкранного режима',
     ios_h: 'Как приложение', ok: 'Понятно',
@@ -50,8 +50,8 @@ const T = {
     noWebgl: 'This browser cannot show 3D (no WebGL). Renders and drawings are in the other tabs.', fail: 'The model did not load. Please reload the page.',
     d_h: 'Working drawings',
     sheets_sub: (n, d) => `${n} A3 ${n === 1 ? 'sheet' : 'sheets'}, revision ${d}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
-    dsw_work: 'Working drawings', dsw_src: 'Building drawings', s_back: 'Back', s_page: (i, n) => `page ${i} of ${n}`,
-    s_n: n => `${n} ${n === 1 ? 'drawing' : 'drawings'}`, s_all: (n, f) => `${n} ${n === 1 ? 'drawing' : 'drawings'} in ${f} ${f === 1 ? 'folder' : 'folders'}`,
+    dsw_work: 'Working drawings', dsw_src: 'Building drawings', s_back: 'Back', s_page: (i, n) => `page\u00a0${i}\u00a0of\u00a0${n}`,
+    s_n: n => `${n}\u00a0${n === 1 ? 'drawing' : 'drawings'}`, s_all: (n, f) => `${n} ${n === 1 ? 'drawing' : 'drawings'} in ${f} ${f === 1 ? 'folder' : 'folders'}`,
     sheetOf: (i, n) => `Sheet ${i} / ${n}`, pdf: 'Download PDF', foot: d => `revision ${d}`, gfoot: n => `${n} renders`,
     install: 'Install app', fs: 'Full screen', fsx: 'Exit full screen',
     ios_h: 'As an app', ok: 'Got it',
@@ -70,11 +70,13 @@ if (isTouch) document.documentElement.classList.add('touch');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 // надпись на двух языках в одной ячейке: видна одна, место — по более длинной
+const UNIT = /([мm]²)/;                                    // единицы — строчными, хотя надписи заглавные: «104,55 м²»
+function putText(x, s) { s = String(s ?? ''); if (!UNIT.test(s)) x.textContent = s; else x.append(...s.split(UNIT).filter(Boolean).map(v => UNIT.test(v) ? el('span', 'u', v) : v)); }
 function dual(host, ru, en, html) {
   const d = el('span', 'dual');
   for (const [L, s] of [['ru', ru], ['en', en]]) {
     const x = el('span'); x.dataset.l = L; x.lang = L;
-    if (html) x.innerHTML = s ?? ''; else x.textContent = s ?? '';
+    if (html) x.innerHTML = s ?? ''; else putText(x, s);
     d.append(x);
   }
   host.textContent = ''; host.append(d);
@@ -232,7 +234,7 @@ function fitSheets(g, n, ar, caps) {
   for (const max of [9, 4, 3, 2, 1]) {                    // не помещается (маленький телефон) — подпись короче, с многоточием
     for (let k = 1; k <= n; k++) {
       const r = Math.ceil(n / k), col = (W - gap * (k - 1)) / k, row = (H - gap * (r - 1)) / r; if (col < 70) break;
-      const w = Math.min(col, 600), lines = Math.min(max, Math.max(...caps.map(s => lineCount(s, w - px - 2, font))));
+      const w = Math.min(col, 600), lines = Math.min(max, Math.max(...caps.map(s => lineCount(s.toUpperCase(), w - px - 2, font))));
       const c = Math.ceil(py + lh * (1 + lines)), h = Math.min(row - c, w / ar), show = Math.min(w, h * ar);   // плашка — на всю ширину колонки: края сетки всегда под переключателем и «Скачать»
       if (h >= 36 && (!best || show > best.show + 0.5 || (show > best.show - 0.5 && r < best.r))) best = { k, r, w, h, c, show, lines, row, max };   // при равном размере — меньше рядов
     }
@@ -267,7 +269,7 @@ function showRoom(r) {
   const c = $('room');
   if (!r || !walk || walk.mode !== 'walk') { c.hidden = true; return; }
   c.hidden = false; c.innerHTML = ICON.bulb;
-  c.append(lang === 'en' ? r.en : r.name, el('span', '', `${fmtA(r.area, lang)} ${t('m2')}`));
+  c.append(lang === 'en' ? r.en : r.name, el('span', 'u', `${fmtA(r.area, lang)} ${t('m2')}`));
   c.classList.toggle('on', r.target === 1);
   c.title = t(r.target === 1 ? 'light_on' : 'light_off');
 }
@@ -282,9 +284,9 @@ function renderChips() {                                   // точки обз�
   for (const v of site.views) if (web && web.views[v.key]) add(v.ru, v.en, '', () => walk && walk.goView(v.key));
 }
 $('vtoggle').addEventListener('click', () => { const o = $('vpanel').classList.toggle('open'); $('vtoggle').setAttribute('aria-expanded', o); });
-new ResizeObserver(() => stage.style.setProperty('--dockh', $('dock').offsetHeight + 'px')).observe($('dock'));
+new ResizeObserver(() => { stage.style.setProperty('--dockh', $('dock').offsetHeight + 'px'); if (walk) walk.resize(); }).observe($('dock'));
 $('helpbtn').addEventListener('click', () => { $('help').hidden = false; $('help-ok').focus(); });
-function hideHelp() { $('help').hidden = true; store.set('mdr-help', '1'); }
+function hideHelp() { $('help').hidden = true; }           // справка — только по кнопке (Олег 23.12: «кому надо, тот посмотрит»)
 $('help-ok').addEventListener('click', hideHelp);
 $('m-walk').addEventListener('click', () => walk && walk.setMode('walk'));
 $('m-over').addEventListener('click', () => walk && walk.setMode('over'));
@@ -333,7 +335,6 @@ async function start3d() {
     else {                                                // сразу прогулка, с точки site.json → start.walk (МЕДРУМ — диван в лаунже, взгляд на кухню)
       const w = (site.start || {}).walk;
       if (w) walk.lookAt([w.pos[0], 0, -w.pos[1]], [w.look[0], w.look_z ?? 1.25, -w.look[1]]); else walk.setMode('walk');
-      if (!store.get('mdr-help')) $('help').hidden = false;
     }
   } catch (e) {
     console.error(e);
