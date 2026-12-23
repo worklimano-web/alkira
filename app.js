@@ -4,32 +4,33 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWalk } from './walk.js?v=202612231231';
-const VER = '202612231231';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWalk } from './walk.js?v=202612231258';
+const VER = '202612231258';                       // версия сборки: браузер не берёт старые файлы из кэша
 
+const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
   ru: {
     tab_renders: 'Визуализации', tab_walk: '3D-прогулка', tab_drawings: 'Чертежи',
     f_views: 'визуализаций', f_sheets: 'листов чертежей', m2: 'м²',
     in3d: 'Встать сюда в 3D', open: 'Открыть во весь экран',
     close: 'Закрыть', prev: 'Предыдущий', next: 'Следующий', zin: 'Увеличить', zout: 'Уменьшить',
-    load_h: '3D-<i>прогулка</i>', loading: 'Загрузка модели', mb: 'МБ',
+    load_h: '3D-прогулка', loading: 'Загрузка модели', mb: 'МБ',
     m_walk: 'Прогулка', m_over: 'Сверху', auto: 'Свет по присутствию', auto_hint: 'включается, когда входите в комнату',
     points: 'Точки обзора', points_hint: 'встать, как на визуализации', points_swipe: 'листайте вбок →', start: 'Вход',
-    help_h: 'Как <i>ходить</i>', help_ok: 'Понятно', help_btn: 'Как ходить', light_on: 'свет включён', light_off: 'свет выключен',
+    help_h: 'Как ходить', help_ok: 'Понятно', help_btn: 'Как ходить', light_on: 'свет включён', light_off: 'свет выключен',
     help_pc: ['Осмотреться — тяните мышью, приблизить — колесо', 'Идти — ↑ ↓ или W S, повернуть — ← → или Q E', 'Нажмите на пол — пройти туда, на план — в комнату', 'Точки обзора внизу — встать, откуда снята визуализация'],
     help_doors: 'Двери открываются сами', help_light: ', свет включается при входе', help_booth: 'Zoom-кабинка: красная — занята, зелёная — свободна',
     help_touch: ['Осмотреться — ведите пальцем, приблизить — двумя пальцами', 'Идти — джойстик слева внизу или нажмите на пол', 'Точки обзора внизу — встать, откуда снята визуализация'],
     booth: (i, b) => `Zoom-кабинка ${i} · ${b ? 'занята' : 'свободна'}`,
     lightOn: r => `Свет включён · ${r}`, lightOff: r => `Свет выключен · ${r}`,
     noWebgl: 'Браузер не показывает 3D (нет WebGL). Визуализации и чертежи — в соседних вкладках.', fail: 'Модель не загрузилась. Обновите страницу.',
-    d_kick: 'Рабочая документация', d_h: 'Рабочие <i>чертежи</i>',
-    sheets_sub: (n, d) => `${n} листов A3 · редакция ${d}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
-    dsw_work: 'Рабочие', dsw_src: 'Чертежи здания', s_kick: 'Исходные чертежи собственника', s_h: 'Чертежи <i>здания</i>', s_back: 'Все папки', s_page: (i, n) => `стр. ${i} из ${n}`,
-    s_n: n => n + (n % 10 === 1 && n % 100 !== 11 ? ' чертёж' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? ' чертежа' : ' чертежей'),
+    d_h: 'Рабочие чертежи',
+    sheets_sub: (n, d) => `${n} ${pl(n, 'лист', 'листа', 'листов')} A3, редакция ${d}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
+    dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', s_back: 'Назад', s_page: (i, n) => `стр. ${i} из ${n}`,
+    s_n: n => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')}`, s_all: (n, f) => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')} в ${f} ${f % 10 === 1 && f % 100 !== 11 ? 'папке' : 'папках'}`,
     sheetOf: (i, n) => `Лист ${i} / ${n}`, pdf: 'Скачать PDF', foot: d => `редакция ${d}`, gfoot: n => `${n} визуализаций`,
     install: 'Установить', fs: 'Во весь экран', fsx: 'Выйти из полноэкранного режима',
-    ios_h: 'Как <i>приложение</i>', ok: 'Понятно',
+    ios_h: 'Как приложение', ok: 'Понятно',
     ios: ['Нажмите «Поделиться» в Safari (квадрат со стрелкой)', 'Выберите «На экран „Домой“»', 'Откройте значок — сайт откроется как приложение, без адресной строки']
   },
   en: {
@@ -37,23 +38,23 @@ const T = {
     f_views: 'renders', f_sheets: 'drawing sheets', m2: 'm²',
     in3d: 'Stand here in 3D', open: 'Open full screen',
     close: 'Close', prev: 'Previous', next: 'Next', zin: 'Zoom in', zout: 'Zoom out',
-    load_h: '3D <i>walk</i>', loading: 'Loading model', mb: 'MB',
+    load_h: '3D walk', loading: 'Loading model', mb: 'MB',
     m_walk: 'Walk', m_over: 'Top view', auto: 'Presence lighting', auto_hint: 'turns on as you enter a room',
     points: 'Viewpoints', points_hint: 'stand where a render was taken', points_swipe: 'swipe sideways →', start: 'Entrance',
-    help_h: 'How to <i>walk</i>', help_ok: 'Got it', help_btn: 'How to walk', light_on: 'light on', light_off: 'light off',
+    help_h: 'How to walk', help_ok: 'Got it', help_btn: 'How to walk', light_on: 'light on', light_off: 'light off',
     help_pc: ['Look around — drag the mouse, zoom — the wheel', 'Walk — ↑ ↓ or W S, turn — ← → or Q E', 'Click the floor to go there, the plan to jump to a room', 'Viewpoints at the bottom — stand where a render was taken'],
     help_doors: 'Doors open by themselves', help_light: ', lights switch on as you enter', help_booth: 'Zoom booth: red — occupied, green — free',
     help_touch: ['Look around — slide a finger, zoom — two fingers', 'Walk — the joystick at bottom left, or tap the floor', 'Viewpoints at the bottom — stand where a render was taken'],
     booth: (i, b) => `Zoom booth ${i} · ${b ? 'occupied' : 'free'}`,
     lightOn: r => `Light on · ${r}`, lightOff: r => `Light off · ${r}`,
     noWebgl: 'This browser cannot show 3D (no WebGL). Renders and drawings are in the other tabs.', fail: 'The model did not load. Please reload the page.',
-    d_kick: 'Working documentation', d_h: 'Working <i>drawings</i>',
-    sheets_sub: (n, d) => `${n} A3 sheets · revision ${d}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
-    dsw_work: 'Working', dsw_src: 'Building drawings', s_kick: 'Original drawings from the owner', s_h: 'Building <i>drawings</i>', s_back: 'All folders', s_page: (i, n) => `page ${i} of ${n}`,
-    s_n: n => `${n} ${n === 1 ? 'drawing' : 'drawings'}`,
+    d_h: 'Working drawings',
+    sheets_sub: (n, d) => `${n} A3 ${n === 1 ? 'sheet' : 'sheets'}, revision ${d}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
+    dsw_work: 'Working drawings', dsw_src: 'Building drawings', s_back: 'Back', s_page: (i, n) => `page ${i} of ${n}`,
+    s_n: n => `${n} ${n === 1 ? 'drawing' : 'drawings'}`, s_all: (n, f) => `${n} ${n === 1 ? 'drawing' : 'drawings'} in ${f} ${f === 1 ? 'folder' : 'folders'}`,
     sheetOf: (i, n) => `Sheet ${i} / ${n}`, pdf: 'Download PDF', foot: d => `revision ${d}`, gfoot: n => `${n} renders`,
     install: 'Install app', fs: 'Full screen', fsx: 'Exit full screen',
-    ios_h: 'As an <i>app</i>', ok: 'Got it',
+    ios_h: 'As an app', ok: 'Got it',
     ios: ['Tap Share in Safari (the square with an arrow)', 'Choose “Add to Home Screen”', 'Open the icon — the site opens as an app, without the address bar']
   }
 };
@@ -64,7 +65,6 @@ let lang = store.get('mdr-lang') || 'ru';
 let site = null, web = null, walk = null, tab = 'renders', pendingView = null, started3d = false;
 const tl = (L, k) => { const P = site && site.project && site.project[L]; return P && P[k] !== undefined ? P[k] : T[L][k]; };   // тексты объекта — site.json → project
 const t = k => tl(lang, k);
-const pad = n => String(n).padStart(2, '0');
 const isTouch = matchMedia('(pointer: coarse)').matches;
 if (isTouch) document.documentElement.classList.add('touch');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,7 +82,6 @@ function dual(host, ru, en, html) {
 }
 const fmtA = (a, L) => L === 'en' ? String(a).replace(',', '.') : String(a).replace('.', ',');
 const ICON = {
-  zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
   dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>',
   folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5h6l2 2.5h10v10H3z"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 7.5 12l7 7"/></svg>',
@@ -153,7 +152,7 @@ for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('c
 });
 addEventListener('hashchange', () => setTab(location.hash.slice(1), true));
 addEventListener('resize', movePill);
-document.fonts && document.fonts.ready.then(() => { movePill(); layoutGallery(); });
+document.fonts && document.fonts.ready.then(() => { WW.clear(); movePill(); layoutGallery(); });
 
 // ------------------------------------------------------------ визуализации: галерея крупных карточек
 function area(num) { const r = web && web.rooms.find(r => r.num === num); return r ? r.area : ''; }
@@ -177,18 +176,17 @@ function buildGallery() {
   facts.push([String(n), T.ru.f_views, T.en.f_views]);
   if (site.sheets.length) facts.push([String(site.sheets.length), T.ru.f_sheets, T.en.f_sheets]);
   for (const [v, ru, en] of facts) { const d = el('div'), s = el('span'); dual(s, ru, en); d.append(el('b', '', v), s); F.append(d); }
-  // плашки: картинка, номер, название и площадь — поверх картинки
+  // плашки: картинка, поверх неё название и площадь
   const g = $('ggrid'); g.textContent = '';
   V.forEach((v, i) => {
     const b = el('button', 'card'); b.type = 'button';
     const ph = el('div', 'ph');
     const img = el('img'); img.src = v.file; img.width = v.w; img.height = v.h; img.alt = ''; img.decoding = 'async';
     if (i < 4) img.fetchPriority = i ? 'auto' : 'high';
-    const zm = el('span', 'zm'); zm.innerHTML = ICON.zoom;
     const ov = el('div', 'ov'), name = el('span', 'name'), ar = el('span', 'ar');
     dual(name, v.ru, v.en); dual(ar, roomLine(v, 'ru'), roomLine(v, 'en'));
     ov.append(name, ar);
-    ph.append(img, el('span', 'num', pad(i + 1)), zm, ov);
+    ph.append(img, ov);
     b.append(ph);
     b.addEventListener('click', () => openLB('views', i));
     g.append(b);
@@ -198,22 +196,22 @@ function buildGallery() {
 }
 // размер плашек: все на одном экране, как можно крупнее (перебор числа колонок); телефон стоя — визуализации по 3 в ряд,
 // плашка вытягивается по высоте экрана (кадр обрезается по центру, Олег 19.12)
-function fitGrid(g, n, ar, capH, phone3) {
+function fitGrid(g, n, ar) {
   if (!n || g.closest('[hidden]')) return;
   const W = g.clientWidth, H = g.clientHeight;
   if (W < 50 || H < 50) return;
-  const gap = W < 600 ? 6 : W < 1100 ? 12 : 16;
+  const gap = W < 600 ? 8 : 14;
   let c = 0, w = 0, h = 0;
-  if (phone3 && W < 600 && H > W) {
+  if (W < 600 && H > W) {
     c = 3; const r = Math.ceil(n / c);
     w = (W - gap * (c - 1)) / c;
-    const hf = (H - gap * (r - 1)) / r - capH;
+    const hf = (H - gap * (r - 1)) / r;
     if (hf >= w / ar) h = Math.min(w * 1.45, hf); else c = 0;
   }
   if (!c) {
     let best = null;
     for (let k = 1; k <= n; k++) {
-      const r = Math.ceil(n / k), ww = Math.min((W - gap * (k - 1)) / k, ((H - gap * (r - 1)) / r - capH) * ar);
+      const r = Math.ceil(n / k), ww = Math.min((W - gap * (k - 1)) / k, (H - gap * (r - 1)) / r * ar);
       if (!best || ww > best.w + 0.5) best = { c: k, w: ww };
     }
     c = best.c; w = best.w; h = w / ar;
@@ -221,12 +219,50 @@ function fitGrid(g, n, ar, capH, phone3) {
   g.style.gap = gap + 'px';
   g.style.gridTemplateColumns = `repeat(${c}, ${Math.floor(w)}px)`;
   g.style.setProperty('--ch', Math.floor(h) + 'px');
-  g.style.setProperty('--caph', capH + 'px');
 }
-const sheetCap = () => dmode === 'src' && fold >= 0 ? (innerWidth < 600 ? 66 : 58) : innerWidth < 600 ? 58 : 54;   // у чертежей здания названия длиннее
+// плашки листов: все на одном экране, как можно крупнее; подпись — столько строк, сколько нужно самому длинному названию
+const MC = document.createElement('canvas').getContext('2d'), WW = new Map();
+function wordW(s, font) { const k = font + s; if (!WW.has(k)) { MC.font = font; WW.set(k, MC.measureText(s).width); } return WW.get(k); }
+function lineCount(text, w, font) {
+  let n = 1, x = 0; const sp = wordW(' ', font);
+  for (const q of text.split(' ')) {
+    const a = wordW(q, font);
+    if (x && x + sp + a > w) { n++; x = a; } else x += (x ? sp : 0) + a;
+    while (x > w && x === a) { n++; x -= w; if (x <= w) break; }            // слово длиннее строки — переносится
+  }
+  return n;
+}
+function fitSheets(g, n, ar, caps) {
+  if (!n || g.closest('[hidden]')) return;
+  const W = g.clientWidth, H = g.clientHeight; if (W < 50 || H < 50) return;
+  const cs = getComputedStyle(g.querySelector('.cap')), font = `500 ${cs.fontSize} ${cs.fontFamily}`, gap = W < 600 ? 8 : 14;
+  const px = parseFloat(cs.paddingLeft) * 2, py = parseFloat(cs.paddingTop) * 2, lh = parseFloat(cs.lineHeight);
+  let best = null;
+  for (const max of [9, 4, 3, 2, 1]) {                    // не помещается (маленький телефон) — подпись короче, с многоточием
+    for (let k = 1; k <= n; k++) {
+      const r = Math.ceil(n / k), col = (W - gap * (k - 1)) / k, row = (H - gap * (r - 1)) / r; if (col < 70) break;
+      const w = Math.min(col, 600), lines = Math.min(max, Math.max(...caps.map(s => lineCount(s, w - px - 2, font))));
+      const c = Math.ceil(py + lh * (1 + lines)), h = Math.min(row - c, w / ar), show = Math.min(w, h * ar);   // плашка — на всю ширину колонки: края сетки всегда под переключателем и «Скачать»
+      if (h >= 36 && (!best || show > best.show + 0.5 || (show > best.show - 0.5 && r < best.r))) best = { k, r, w, h, c, show, lines, row, max };   // при равном размере — меньше рядов
+    }
+    if (best) break;
+  }
+  if (!best) return;
+  g.style.gap = gap + 'px';
+  g.style.gridTemplateColumns = `repeat(${best.k}, ${best.w < 600 ? 'minmax(0, 1fr)' : '600px'})`;       // ровно от края до края — сетка не сдвигается между разделами
+  g.style.setProperty('--ch', Math.floor(best.h) + 'px');
+  g.style.setProperty('--caph', best.c + 'px');
+  g.style.setProperty('--lines', best.lines);
+  // сколько строк вышло на деле (переносы по слогам считает браузер) — подпись точно по тексту, остальное картинке
+  const real = Math.min(best.max, Math.max(...[...g.querySelectorAll('.t .dual>span')].map(e => Math.round(e.scrollHeight / lh))));
+  const c = Math.ceil(py + lh * (1 + real)), h = Math.min(best.row - c, best.w / ar);
+  if (real > 0 && real !== best.lines && h >= 36) {
+    g.style.setProperty('--lines', real); g.style.setProperty('--caph', c + 'px'); g.style.setProperty('--ch', Math.floor(h) + 'px');
+  }
+}
 function layoutGallery() {                               // у объекта может не быть листов (ALKIRA 22.12: PDF не выпускали)
-  if (cards && site && site.views.length) fitGrid($('ggrid'), cards.length, site.views[0].w / site.views[0].h, 0, true);
-  if (sheetEls && sheetEls.length) fitGrid($('sgrid'), sheetEls.length, sheetEls.ratio, sheetCap(), false);
+  if (cards && site && site.views.length) fitGrid($('ggrid'), cards.length, site.views[0].w / site.views[0].h);
+  if (sheetEls && sheetEls.length) fitSheets($('sgrid'), sheetEls.length, sheetEls.ratio, sheetEls.caps);
 }
 new ResizeObserver(layoutGallery).observe($('ggrid'));
 new ResizeObserver(layoutGallery).observe($('sgrid'));
@@ -326,7 +362,8 @@ let dmode = 'work', fold = -1;
 const srcF = () => (site && site.source) || [];
 const srcLB = () => fold < 0 ? [] : srcF()[fold].items.filter(x => x.thumb);          // просмотр — только то, что есть картинкой (DWG — скачать)
 const setItems = set => set === 'source' ? srcLB() : site[set];
-const nbh = s => s.replace(/(\d)-(?=[а-яё])/gi, '$1\u2011');                       // «1-й» не переносить
+const nbh = s => s.replace(/(\d)-([а-яё]+) (?=этаж)/gi, '$1\u2011$2\u00a0').replace(/(\d)-(?=[а-яё])/gi, '$1\u2011')      // «1-й этаж» не разрывать, длинное слово переносить по слогам
+  .replace(/[а-яё]{10,}/gi, x => x.replace(/([а-яё]{3}[аеёиоуыэюя])(?=[бвгджзклмнпрстфхцчшщ][аеёиоуыэюя][а-яё]{2})/gi, '$1\u00ad'));
 const srcTitle = (s, L, brief) => { const n = L === 'en' ? s.en : s.ru; return nbh(brief ? n.split(': ')[0].replace(/ \((офис|office)[^)]*\)/, '') : n) + (s.pages > 1 ? ' · ' + T[L].s_page(s.page, s.pages) : ''); };   // brief — для плашки
 function goDraw(mode, f) {                                 // «назад» телефона: из папки — к папкам
   if (mode === dmode && f === fold) return;
@@ -335,24 +372,26 @@ function goDraw(mode, f) {                                 // «назад» т�
   if (push) history.pushState({ fold: f }, ''); else history.replaceState(null, '', mode === 'src' ? '#building' : '#drawings');
   buildSheets();
 }
-function drawHead() {
-  const src = srcF().length > 0, on = dmode === 'src', F = fold >= 0 ? srcF()[fold] : null;
-  document.body.classList.toggle('has-src', src);
-  $('dsw').hidden = !src;
+function drawHead() {                                      // переключатель и «Скачать» стоят на местах, меняется только текст между ними
+  const src = srcF().length > 0, on = dmode === 'src', F = fold >= 0 ? srcF()[fold] : null, box = $('dinfo'), info = el('span');
+  $('dsw').hidden = !src; $('d-h').hidden = src;           // разделов нет — вместо переключателя заголовок
   for (const b of $('dsw').children) { const k = b.dataset.m; b.setAttribute('aria-pressed', k === dmode); dual(b, T.ru['dsw_' + k], T.en['dsw_' + k]); }
-  dual($('d-h'), on ? T.ru.s_h : tl('ru', 'd_h'), on ? T.en.s_h : tl('en', 'd_h'), 1);
-  dual($('d-kick'), on ? T.ru.s_kick : `${T.ru.d_kick} · ${site.code || ''}`, on ? T.en.s_kick : `${T.en.d_kick} · ${site.code || ''}`);
-  $('pdf').hidden = on || !(site.pdf && site.pdf.file);
-  $('sheets-sub').hidden = on;
-  const w = $('dway'); w.hidden = !F;
+  box.textContent = '';
   if (F) {
-    w.textContent = '';
     const b = el('button', 'dback'); b.type = 'button'; b.innerHTML = ICON.back;
     const s = el('span'); dual(s, T.ru.s_back, T.en.s_back); b.append(s);
     b.addEventListener('click', () => { if (history.state && history.state.fold != null) history.back(); else goDraw('src', -1); });
-    const n = el('b'); dual(n, F.ru, F.en);
-    w.append(b, n);
+    box.append(b);
   }
+  const ymd = s => s.split('.').reverse().join('-'), n = site.sheets.length, d = site.sheets.map(s => s.date || '').sort((a, b) => ymd(a).localeCompare(ymd(b))).pop() || '';   // редакция — по самому свежему листу
+  const sub = L => F ? `${F[L]}, ${T[L].s_n(F.items.length)}` : on ? T[L].s_all(srcF().reduce((a, x) => a + x.items.length, 0), srcF().length) : T[L].sheets_sub(n, d);   // счёт — по листам: сколько плашек, столько и чертежей
+  dual(info, sub('ru'), sub('en')); box.append(info);
+  const f = F ? F.set : on ? site.source_set : site.pdf, a = $('pdf');       // рабочие — комплект, здание — все чертежи или папка
+  a.hidden = !(f && f.file); if (a.hidden) return;
+  a.href = f.file; if (f.name) a.setAttribute('download', f.name); else a.setAttribute('download', '');
+  a.innerHTML = ICON.dl;
+  const q = el('span', 'pl'), mb = Math.max(1, Math.round(f.mb)); dual(q, `${T.ru.pdf}, ${mb} ${T.ru.mb}`, `${T.en.pdf}, ${mb} ${T.en.mb}`);
+  a.append(q, el('span', 'ps', 'PDF'));
 }
 const sheetShort = (s, L) => L === 'en' ? `${s.kind_en} ${s.code.replace((site.code || '') + '-', '')}` : nbh(s.kind === 'P' ? s.name.split(',')[0] : s.name.replace(': ', ' ').replace(/([A-Z])-(\d)/g, '$1\u2011$2'));   // план — коротко, до запятой; «E-05» не рвётся
 function buildSheets() {
@@ -362,16 +401,7 @@ function buildSheets() {
   if (sheetEls && sheetEls.key === key) return;
   drawHead();
   if (dmode === 'src') return buildSource(key);
-  const ymd = s => s.split('.').reverse().join('-'), n = site.sheets.length, d = site.sheets.map(s => s.date || '').sort((a, b) => ymd(a).localeCompare(ymd(b))).pop() || '';   // редакция — по самому свежему листу
-  dual($('sheets-sub'), T.ru.sheets_sub(n, d), T.en.sheets_sub(n, d));
-  const pdf = $('pdf');
-  if (site.pdf && site.pdf.file) {
-    pdf.href = site.pdf.file; pdf.innerHTML = ICON.dl;
-    const s = el('span', 'pl'); dual(s, T.ru.pdf, T.en.pdf);
-    const m = el('small'); dual(m, `${site.pdf.mb} ${T.ru.mb}`, `${site.pdf.mb} ${T.en.mb}`);
-    pdf.append(s, m);
-  } else pdf.hidden = true;
-  sheetEls = Object.assign([], { key, ratio: site.sheets.length ? site.sheets[0].w / site.sheets[0].h : 1.41 });
+  sheetEls = Object.assign([], { key, ratio: site.sheets.length ? site.sheets[0].w / site.sheets[0].h : 1.41, caps: site.sheets.flatMap(s => [sheetShort(s, 'ru'), sheetShort(s, 'en')]) });
   const g = $('sgrid'); g.textContent = '';
   site.sheets.forEach((s, i) => {                          // плашка: лист и короткая подпись под ним (код, название)
     const b = el('button', 'card sheetc'); b.type = 'button';
@@ -390,7 +420,7 @@ function buildSheets() {
 }
 
 function buildSource(key) {                               // папки → файлы: плашки того же вида, что и листы
-  sheetEls = Object.assign([], { key, ratio: 1.41 });
+  sheetEls = Object.assign([], { key, ratio: 1.41, caps: fold < 0 ? srcF().flatMap(F => [F.ru, F.en]) : srcF()[fold].items.flatMap(s => [srcTitle(s, 'ru', true), srcTitle(s, 'en', true)]) });
   const g = $('sgrid'); g.textContent = '';
   const tile = (tag, thumb, code, ru, en) => {
     const b = el(tag, 'card sheetc'); if (tag === 'button') b.type = 'button';
@@ -403,7 +433,7 @@ function buildSource(key) {                               // папки → фа
   };
   if (fold < 0) {
     srcF().forEach((F, i) => {
-      const n = new Set(F.items.map(x => x.pdf)).size, x = tile('button', (F.items.find(q => q.thumb) || {}).thumb, [T.ru.s_n(n), T.en.s_n(n)], F.ru, F.en);
+      const n = F.items.length, x = tile('button', (F.items.find(q => q.thumb) || {}).thumb, [T.ru.s_n(n), T.en.s_n(n)], F.ru, F.en);
       x.b.classList.add('foldc'); const k = el('span', 'fic'); k.innerHTML = ICON.folder; x.ph.append(k);
       x.b.addEventListener('click', () => goDraw('src', i)); sheetEls.push(x);
     });
@@ -473,7 +503,7 @@ function fillInfo() {
   const it = itemLB(), n = setItems(lb.set).length, src = lb.set === 'source';
   LB.dataset.set = lb.set === 'views' ? 'views' : 'sheets';
   if (lb.set === 'views') {
-    const rl = L => { const x = roomLine(it, L); return `${pad(lb.i + 1)} / ${pad(n)}${x ? ' · ' + x : ''}`; };
+    const rl = L => { const x = roomLine(it, L); return `${lb.i + 1} / ${n}${x ? ' · ' + x : ''}`; };
     dual($('lbi-kick'), rl('ru'), rl('en'));
     dual($('lbi-h'), it.ru, it.en);
     dual($('lbi-p'), it.d_ru || '', it.d_en || '');

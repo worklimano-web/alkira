@@ -415,7 +415,12 @@
      "w": 3400,
      "h": 2404
     }
-   ]
+   ],
+   "set": {
+    "file": "source/set1.pdf",
+    "name": "ALKIRA чертежи здания — Планы.pdf",
+    "mb": 0.9
+   }
   },
   {
    "ru": "Электрика",
@@ -614,7 +619,12 @@
      "pdf": "source/17.dwg",
      "name": "ALKIRA E03 Электрика в AutoCAD, 3-й этаж — свет и розетки.dwg"
     }
-   ]
+   ],
+   "set": {
+    "file": "source/set2.pdf",
+    "name": "ALKIRA чертежи здания — Электрика.pdf",
+    "mb": 2.5
+   }
   },
   {
    "ru": "Кондиционеры и вентиляция",
@@ -691,9 +701,19 @@
      "w": 3400,
      "h": 2402
     }
-   ]
+   ],
+   "set": {
+    "file": "source/set3.pdf",
+    "name": "ALKIRA чертежи здания — Кондиционеры и вентиляция.pdf",
+    "mb": 2.8
+   }
   }
  ],
+ "source_set": {
+  "file": "source/set0.pdf",
+  "name": "ALKIRA чертежи здания.pdf",
+  "mb": 6.2
+ },
  "has": {
   "lights": false,
   "booths": false
