@@ -228,6 +228,7 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .vgrid button:hover{background:var(--gold);color:var(--bg)}
 .vgrid button.start{background:rgba(201,169,97,.22);color:var(--gold2)}
 .toggle{flex:none;display:flex;align-items:center;gap:10px;font:600 13px/1.15 var(--sans);cursor:pointer;min-height:58px;padding:0 16px;border-radius:24px;max-width:250px}
+.toggle[hidden]{display:none}
 .toggle>svg{width:20px;height:20px;flex:none;color:#FFC46B}
 .toggle>span{display:flex;flex-direction:column;gap:3px}
 .toggle small{font:400 11px/1.25 var(--sans);color:var(--mute)}
@@ -249,6 +250,21 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .dmeta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .dmeta>span{font:400 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .btn.sm{min-height:38px;padding:0 16px;font-size:13px;gap:8px}
+/* чертежи здания: переключатель разделов, папки */
+.dsw{display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:rgba(244,239,228,.07);border:1px solid var(--line)}
+.dsw[hidden],.dway[hidden],#sheets-sub[hidden],#pdf[hidden]{display:none}
+.dsw button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 13px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:.25s}
+.dsw button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.dway{display:flex;align-items:center;gap:14px;margin-right:auto;align-self:center}
+.dway b{font:600 clamp(16px,1.5vw,20px)/1.2 var(--sans)}
+.dback{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(244,239,228,.07);color:var(--ink);font:600 13px/1 var(--sans);white-space:nowrap;cursor:pointer}
+.dback svg{width:18px;height:18px}
+.foldc{cursor:pointer}
+.foldc .ph img{opacity:.55}
+.foldc .fic{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(10,18,36,.86);color:var(--gold2)}
+.foldc .fic svg{width:30px;height:30px}
+.sheetc{text-decoration:none}
+.noimg{position:absolute;inset:0;display:grid;place-items:center;background:#E9EBF0;color:#33405C;font:600 clamp(16px,14cqi,34px)/1 var(--mono);letter-spacing:.08em}
 .sheetc{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#0F1A33;box-shadow:0 24px 50px -30px rgba(0,0,0,.95);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .sheetc .ph{border-radius:0;box-shadow:none;background:#fff}
 .sheetc .ph img{object-fit:contain;background:#fff}
@@ -284,6 +300,14 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   .gfit{padding-left:10px;padding-right:10px}
   .dmeta>span{display:none}
   #tab-drawings .gtop{flex-wrap:nowrap;align-items:center}
+  .has-src #tab-drawings .gtop{flex-wrap:wrap;gap:8px}
+  .has-src #tab-drawings .gtop>div:first-child{display:none}
+  .has-src .dmeta{width:100%;flex-wrap:nowrap;gap:8px;justify-content:space-between}
+  .has-src .dsw{flex:1}
+  .has-src .dsw button{flex:1;padding:0 8px}
+  .dway{order:2;width:100%;gap:10px}
+  .dback{min-height:36px;padding:0 12px 0 8px}
+  .foldc .fic{width:52px;height:52px;margin:-26px 0 0 -26px}
   #pdf .pl{display:none}
   #pdf::after{content:'PDF';order:1}
   #pdf small{display:none}
@@ -291,7 +315,8 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   .sheetc{border-radius:10px}
   .sheetc .cap{padding:4px 6px;gap:2px}
   .sheetc .code{font-size:8.5px}
-  .sheetc .t{font-size:10.5px;line-height:1.15}
+  .sheetc{container-type:inline-size}
+  .sheetc .t{font-size:clamp(8.6px,13.4cqi,10.5px);line-height:1.15}
   .card .name{font-size:clamp(12px,11cqi,22px)}
   .card .ov{padding:28px 7px 7px}
   .lb-nav{width:52px;height:52px;margin-top:-26px}
@@ -427,9 +452,10 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
     <div class="gtop">
       <div>
         <div class="kick" id="d-kick">ALK</div>
-        <h1 data-t="d_h" data-html="1">Рабочие <i>чертежи</i></h1>
+        <h1 id="d-h">Рабочие <i>чертежи</i></h1>
       </div>
-      <div class="dmeta"><span id="sheets-sub"></span><a id="pdf" class="btn solid sm" href="#" download></a></div>
+      <div id="dway" class="dway" hidden></div>
+      <div class="dmeta"><span id="sheets-sub"></span><div id="dsw" class="dsw" role="group" hidden><button type="button" data-m="work"></button><button type="button" data-m="src"></button></div><a id="pdf" class="btn solid sm" href="#" download></a></div>
     </div>
     <div id="sgrid" class="ggrid"></div>
   </div>
@@ -446,7 +472,7 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
       <button class="lb-btn zb ui" id="lb-in" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="lb-btn ui" id="lb-x" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-      <a class="lb-dl ui" id="lb-dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span data-t="dl_sheet">Скачать PDF</span></a>
+      <a class="lb-dl ui" id="lb-dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span id="lb-dl-t">Скачать PDF</span></a>
     <button class="lb-nav prev ui" id="lb-prev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
     <button class="lb-nav next ui" id="lb-next" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg></button>
     <div class="lb-info" id="lb-info">
@@ -465,6 +491,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   <button id="apphint-ok" type="button" class="btn solid" data-t="ok">Понятно</button>
 </div>
 
-<script type="module" src="app.js?v=202612231001"></script>
+<script type="module" src="app.js?v=202612231128"></script>
 </body>
 </html>
